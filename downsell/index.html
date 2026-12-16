@@ -392,9 +392,15 @@
     </div>
 
     <!-- ⬇⬇ PEGA TU LINK DE CHECKOUT DE HOTMART EN CHECKOUT_URL (abajo, en el script) ⬇⬇ -->
-    <a class="cta buy-link" id="mainCta" href="/checkout-downsell/">Sí, quiero agregarlo a mi pedido — US$ 14,99</a>
+    <!-- HOTMART - Sales Funnel Widget -->
+<div id="hotmart-sales-funnel"></div>
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+</script>
+<!-- HOTMART - Sales Funnel Widget -->
     <div class="cta-sub">🔒 Compra segura &nbsp;·&nbsp; ⚡ Acceso inmediato &nbsp;·&nbsp; 🛡️ Garantía de 7 días</div>
-    <a class="decline" href="/checkout-downsell/" id="declineLink">No, gracias. Quiero perder esta oferta para siempre.</a>
+    
 
     <section>
       <h2>Lo que vas a <span class="gold">descubrir</span> adentro</h2>
@@ -467,9 +473,9 @@
 
     <div class="final">
       <div class="warn">⏰ Esta oferta desaparece cuando salgas de esta página</div>
-      <a class="cta buy-link" href="/checkout-downsell/">Sí, quiero agregarlo a mi pedido — US$ 14,99</a>
+      <a class="cta buy-link" href="#hotmart-sales-funnel">Sí, quiero agregarlo a mi pedido — US$ 14,99</a>
       <div class="cta-sub">🔒 Compra segura &nbsp;·&nbsp; ⚡ Acceso inmediato &nbsp;·&nbsp; 🛡️ Garantía de 7 días</div>
-      <a class="decline" href="/checkout-downsell/" id="declineLink2">No, gracias. Quiero perder esta oferta para siempre.</a>
+      <a class="decline" href="/gracias/" id="declineLink2">No, gracias. Quiero perder esta oferta para siempre.</a>
     </div>
   </div>
 
@@ -482,7 +488,7 @@
 <!-- ===== Barra fija inferior (tras desbloquear) ===== -->
 <div class="sticky-cta" id="stickyCta">
   <div class="p"><s>US$ 39,99</s><b>US$ 14,99</b></div>
-  <a class="buy-link" href="/checkout-downsell/">¡Lo quiero ahora! →</a>
+  <a class="buy-link" href="#hotmart-sales-funnel">¡Lo quiero ahora! →</a>
 </div>
 
 <!-- ===== Modal de salida ===== -->
@@ -496,7 +502,7 @@
       <b>US$ 14,99</b>
       solo para clientes · solo hoy
     </div>
-    <a class="cta buy-link" id="modalCta" href="/checkout-downsell/">Quiero aprovecharla — US$ 14,99</a>
+    <a class="cta buy-link" id="modalCta" href="#hotmart-sales-funnel">Quiero aprovecharla — US$ 14,99</a>
     <button class="modal-close" id="modalClose">No, quiero perderla para siempre</button>
   </div>
 </div>
@@ -505,7 +511,7 @@
   /* ============================================================
      PEGA AQUI TU LINK DE CHECKOUT (Hotmart):
      Todos los botones de compra usaran este link.            */
-  var CHECKOUT_URL = "/checkout-downsell/";
+  var CHECKOUT_URL = "#hotmart-sales-funnel";
   /* ============================================================ */
 
   var REVEAL_AT = 36; /* segundos del video en que aparece la oferta (cuando sale el ¡HAZ CLIC ABAJO!) */
@@ -703,9 +709,7 @@
   } catch (err) { /* sin historial disponible: se omite la trampa */ }
 
   /* Enlaces de rechazo: placeholder hasta tener la URL de gracias */
-  function decline(e) { e.preventDefault(); showExitModal(); }
-  document.getElementById('declineLink').addEventListener('click', decline);
-  document.getElementById('declineLink2').addEventListener('click', decline);
+  /* rechazo final: va a la pagina de gracias (el boton rojo del widget hace lo mismo via Hotmart) */
 </script>
 </body>
 </html>
